@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micro-API Gateway Studio — Interactive Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>🔌 Micro-API Gateway Studio</h1>
+        <p>Simulator JWT Auth, Endpoint Routing &amp; Redis Rate Limiter</p>
+      </div>
+      <div class="rate-pill">
+        Kuota Rate-Limit: <strong id="quotaText">5 / 5</strong> req
+        <button id="resetQuotaBtn" class="mini-reset">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid-layout">
+    <!-- Left: Controls & Auth -->
+    <section class="card">
+      <h2>1. Otentikasi JWT</h2>
+      <p class="sub">Hasilkan token JWT simulasi atau hapus token untuk menguji proteksi <code>401 Unauthorized</code>.</p>
+      <div class="token-actions">
+        <button id="issueTokenBtn" class="btn btn-primary">Generate JWT Token</button>
+        <button id="revokeTokenBtn" class="btn btn-outline">Hapus Token</button>
+      </div>
+      <div class="token-box" id="jwtBox">Belum ada token aktif (Mode Publik / Unauthenticated)</div>
+
+      <h2 style="margin-top: 1.5rem;">2. Daftar Endpoint Gateway</h2>
+      <p class="sub">Pilih endpoint untuk langsung mengirim request melalui simulasi gateway.</p>
+      <div class="endpoint-list" id="endpointList"></div>
+    </section>
+
+    <!-- Right: Live Response Inspector -->
+    <section class="card inspector-card">
+      <div class="inspector-head">
+        <h2>3. Response &amp; Telemetry Inspector</h2>
+        <span id="statusBadge" class="status-badge">Menunggu Request</span>
+      </div>
+      <div class="meta-bar">
+        <span>Method/Path: <strong id="reqPath">-</strong></span>
+        <span>Latency: <strong id="reqLatency">-</strong></span>
+      </div>
+      <pre id="responsePre" class="json-pre">// Klik salah satu endpoint di panel kiri untuk menguji respons API Gateway...</pre>
+
+      <h3 class="log-title">Gateway Access Logs</h3>
+      <ul id="logList" class="log-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demo Interaktif oleh <a href="https://azharpemula.github.io/portofolio/" target="_blank" rel="noopener">Muhammad Azhar Firdaus</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --cream: #f3ece1;
+  --border: #e5dac9;
+  --espresso: #241b14;
+  --mocha: #5c4b3d;
+  --caramel: #bf6b35;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--espresso); min-height: 100vh; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.topbar h1 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.topbar p { font-size: 0.84rem; color: var(--mocha); }
+
+.rate-pill {
+  background: var(--cream); border: 1px solid var(--border);
+  padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.84rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.mini-reset {
+  border: 1px solid var(--border); background: var(--surface); padding: 0.15rem 0.55rem;
+  border-radius: 999px; font-size: 0.74rem; cursor: pointer; font-weight: 600;
+}
+
+.grid-layout {
+  padding: 1.75rem 1.25rem 3rem;
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.25rem; align-items: start;
+}
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem; }
+.card h2 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.3rem; }
+.sub { font-size: 0.84rem; color: var(--mocha); margin-bottom: 0.9rem; line-height: 1.5; }
+
+.token-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.btn {
+  border: none; border-radius: 999px; padding: 0.55rem 1.1rem;
+  font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+}
+.btn-primary { background: var(--caramel); color: #fff; }
+.btn-outline { background: var(--cream); color: var(--espresso); border: 1px solid var(--border); }
+
+.token-box {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+  background: #1e1611; color: #f6b27f; padding: 0.75rem;
+  border-radius: 10px; word-break: break-all;
+}
+
+.endpoint-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.endpoint-btn {
+  width: 100%; text-align: left; border: 1px solid var(--border); background: var(--bg);
+  border-radius: 12px; padding: 0.75rem 0.9rem; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.endpoint-btn:hover { border-color: var(--caramel); transform: translateX(3px); }
+.method-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700;
+  padding: 0.2rem 0.5rem; border-radius: 6px;
+}
+.GET { background: #e3efe7; color: #2f5e40; }
+.POST { background: #fef3c7; color: #9a5b13; }
+.auth-req { font-size: 0.72rem; color: var(--mocha); }
+
+.inspector-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.status-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700;
+  padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--cream); color: var(--mocha);
+}
+.status-200 { background: #e3efe7; color: #2f5e40; }
+.status-401 { background: #fde8e4; color: #b53d29; }
+.status-429 { background: #fef3c7; color: #9a5b13; }
+
+.meta-bar {
+  display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem; color: var(--mocha); margin-bottom: 0.6rem;
+}
+
+.json-pre {
+  background: #1e1611; color: #efe6dc; padding: 1rem; border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.6;
+  overflow-x: auto; min-height: 200px;
+}
+
+.log-title { font-size: 0.9rem; margin: 1rem 0 0.5rem; }
+.log-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; max-height: 145px; overflow-y: auto; }
+.log-list li {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+  background: var(--bg); border: 1px solid var(--border); padding: 0.4rem 0.65rem; border-radius: 8px;
+}
+
+.footer { text-align: center; padding: 1.5rem; font-size: 0.84rem; color: var(--mocha); }
+.footer a { color: var(--caramel); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 860px) {
+  .grid-layout { grid-template-columns: 1fr; }
+}
